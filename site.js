@@ -57,7 +57,7 @@ const EN = {
   p3T: 'Build &amp; deliver', p3: 'Built step by step; you review and comment on every version.',
   p4T: 'Support', p4: 'Training, bug fixes and upgrades when you need them.',
   formT: 'Send a request',
-  formLead: 'Fill in a few lines and press send: the message is copied and Zalo opens, just paste it into the chat. This page stores nothing.',
+  formLead: 'Fill in a few lines and press Send: the page drafts the message, you just open Zalo and paste it. This page stores nothing.',
   zaloDirect: '💬 Message on Zalo',
   fName: 'Your name', fOrg: 'Company / shop', fNeed: 'You need',
   o1: 'AI camera', o2: 'Web app / software', o3: 'Zalo / Telegram bot', o4: 'AI automation', o5: 'Other',
@@ -65,10 +65,12 @@ const EN = {
   fPhone: 'Phone / Zalo (optional)', fSend: '📨 Send via Zalo'
 };
 const MSG = {
-  vi: { need: 'Vui lòng điền tên và mô tả bài toán.', copied: '✅ Đã chép nội dung. Zalo đang mở: dán (giữ ngón tay → Dán) vào khung chat rồi gửi nhé.',
+  vi: { need: 'Vui lòng điền tên và mô tả bài toán.', okTitle: '✅ Đã chép sẵn nội dung yêu cầu', noTitle: 'Chép đoạn dưới đây (giữ ngón tay hoặc bôi đen → Sao chép):',
+        steps: ['Bấm nút Mở Zalo bên dưới', 'Dán vào khung chat (giữ ngón tay → Dán, hoặc Ctrl + V)', 'Bấm gửi. Trung sẽ trả lời sớm nhất'],
         nocopy: 'Zalo đang mở. Máy không cho chép tự động, bạn chép đoạn dưới đây rồi dán vào Zalo:', head: 'Xin chào anh Trung, tôi muốn tư vấn:',
         open: '💬 Mở Zalo', lName: 'Tên', lOrg: 'Công ty/cửa hàng', lNeed: 'Cần', lDesc: 'Bài toán', lPhone: 'Liên hệ', toastTheme: { light: '☀️ Giao diện sáng', dark: '🌙 Giao diện tối' } },
-  en: { need: 'Please fill in your name and a short description.', copied: '✅ Message copied. Zalo is opening: paste it into the chat and send.',
+  en: { need: 'Please fill in your name and a short description.', okTitle: '✅ Your request is copied', noTitle: 'Copy the text below (long-press or select → Copy):',
+        steps: ['Press Open Zalo below', 'Paste into the chat (long-press → Paste, or Ctrl + V)', 'Send. Trung will reply as soon as possible'],
         nocopy: 'Zalo is opening. Automatic copy is blocked, please copy the text below and paste it into Zalo:', head: 'Hi Trung, I would like a consultation:',
         open: '💬 Open Zalo', lName: 'Name', lOrg: 'Company/shop', lNeed: 'Need', lDesc: 'Problem', lPhone: 'Contact', toastTheme: { light: '☀️ Light theme', dark: '🌙 Dark theme' } }
 };
@@ -132,16 +134,19 @@ $('#reqForm').addEventListener('submit', async e => {
     `• ${M.lDesc}: ${v('desc')}`, v('phone') && `• ${M.lPhone}: ${v('phone')}`].filter(Boolean).join('\n');
   let ok = false;
   try { await navigator.clipboard.writeText(text); ok = true; } catch (err) {
-    try { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); } catch (e2) {}
+    try { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); } catch (e2) {}
   }
+  // khung kết quả: 3 bước rõ ràng + nút Mở Zalo to (không tự mở cửa sổ: trình duyệt hay chặn, người dùng dễ rối)
   note.innerHTML = '';
-  note.append(ok ? M.copied : M.nocopy);
-  if (!ok) { const pre = document.createElement('pre'); pre.textContent = text; note.append(pre); }
-  // nút mở Zalo luôn hiện: iPhone có thể chặn tự mở cửa sổ sau khi chép
-  const a = document.createElement('a'); a.className = 'btn zalo'; a.href = ZALO; a.target = '_blank'; a.rel = 'noopener'; a.textContent = M.open;
-  note.append(a);
+  const box = document.createElement('div'); box.className = 'done';
+  const h = document.createElement('b'); h.textContent = ok ? M.okTitle : M.noTitle; box.append(h);
+  if (!ok) { const pre = document.createElement('pre'); pre.textContent = text; box.append(pre); }
+  const ol = document.createElement('ol'); M.steps.forEach(s => { const li = document.createElement('li'); li.textContent = s; ol.append(li); }); box.append(ol);
+  const a = document.createElement('a'); a.className = 'btn zalo big'; a.href = ZALO; a.target = '_blank'; a.rel = 'noopener'; a.textContent = M.open;
+  a.addEventListener('click', () => hit('site/click/form-open-zalo', true));
+  box.append(a); note.append(box);
+  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   hit('site/click/form-send', true);
-  try { window.open(ZALO, '_blank', 'noopener'); } catch (e2) {}
 });
 
 /* ---------- video YouTube: chỉ tải khung phát khi bấm (trang nhẹ, không cookie trước khi xem) ---------- */

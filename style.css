@@ -148,6 +148,11 @@ h3{font-size:24px}
 .form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--lav);box-shadow:0 0 0 4px rgba(124,108,240,.15)}
 .note{font-size:15px;font-weight:600;color:var(--ink)}
 .note:empty{display:none}
+.done{background:var(--card2);border:1.5px solid #5cc98f;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.done b{font-size:17px}
+.done ol{margin:0;padding-left:22px;color:var(--soft);display:grid;gap:4px}
+.done .btn.zalo{margin-top:6px;width:100%}
+.form input:-webkit-autofill,.form input:-webkit-autofill:focus{-webkit-text-fill-color:var(--ink);box-shadow:0 0 0 100px var(--card2) inset;caret-color:var(--ink)}
 .note pre{white-space:pre-wrap;background:var(--card2);border:1px dashed var(--line);border-radius:12px;padding:12px;margin-top:8px;font:14px/1.5 inherit;font-family:inherit}
 
 footer{padding:30px 22px 90px;color:var(--soft);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
