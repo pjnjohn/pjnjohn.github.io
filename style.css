@@ -89,19 +89,44 @@ h3{font-size:24px}
 
 footer{padding:30px 22px 90px;color:var(--soft);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 footer a{text-decoration:none;font-weight:700}
-.float{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:28px;text-decoration:none;
+.float{position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:28px;text-decoration:none;
   background:#0068ff;box-shadow:0 10px 24px rgba(0,104,255,.35);z-index:20}
 
 @media (max-width:820px){
-  .product{grid-template-columns:1fr;padding:24px;gap:24px}
-  .cam .media{order:-1}
+  section{padding:40px 0}
+  .hero{padding:36px 18px 32px}
+  .wrap{padding:0 18px}
+  h2{margin-bottom:18px}
   nav a:not(.btn){display:none}
-  .hero{padding-top:44px}
+  .cta .btn{flex:1 1 100%}
+  .quick{margin-top:28px;gap:10px}
+  .quick a{padding:12px 14px;min-height:64px}
+  /* thẻ sản phẩm: hình trước, chữ sau, gọn trong 1 màn */
+  .product{grid-template-columns:1fr;padding:20px;gap:20px;border-radius:26px}
+  .product .media{order:-1}
+  .kid .media{flex-direction:column;gap:14px}
+  .phone{width:min(230px,62vw);border-radius:26px;border-width:7px}
+  .shots{flex-direction:row;justify-content:center;gap:10px}
+  .shots img{width:calc((100vw - 120px)/3);max-width:120px;border-radius:14px}
+  .product .btn{width:100%}
+  .product .cta{gap:10px}
+  /* thẻ dịch vụ và các bước: vuốt ngang như app */
+  .grid,.steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-left:-18px;margin-right:-18px;
+    padding:6px 18px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .grid::-webkit-scrollbar,.steps::-webkit-scrollbar{display:none}
+  .grid .card{flex:0 0 78%;scroll-snap-align:center}
+  .steps li{flex:0 0 72%;scroll-snap-align:center}
+  .swipe{display:block}
+  .steps-title{margin-top:28px}
+  .contact{padding:24px;margin-top:28px;border-radius:26px}
+  .contact h3{font-size:22px}
+  .btn.big{width:100%;font-size:17px;padding:16px 20px}
 }
 @media (max-width:420px){
-  .phone{width:200px}
-  .shots img{width:96px}
-  .btn.big{font-size:17px;padding:16px 22px}
   .logo .muted{display:none}
+  h1{font-size:34px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto}}
+.swipe{font-size:13px;font-weight:700;color:var(--pink);margin-top:10px}
+.btn:active,.quick a:active{transform:scale(.97)}
+@media (min-width:821px){.swipe{display:none}}
