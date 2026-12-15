@@ -3,130 +3,190 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Trung · Kỹ sư AI – phần mềm cho gia đình và doanh nghiệp</title>
-<meta name="description" content="Tôi là Trung, kỹ sư AI. Sản phẩm: Bé Học Vui (app học miễn phí cho bé), HomeGuard (camera tự báo khi có người lạ). Nhận làm phần mềm, giải pháp AI cho doanh nghiệp.">
+<title>Trung · Kỹ sư AI – phần mềm AI cho gia đình và doanh nghiệp</title>
+<meta name="description" content="Trung – kỹ sư phần mềm AI. Sản phẩm: Bé Học Vui (app học miễn phí cho bé), HomeGuard (camera AI tự báo khi có người lạ). Nhận làm camera AI, web app, bot Zalo/Telegram, tự động hoá cho doanh nghiệp.">
+<meta name="author" content="Trung · Kỹ sư AI">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Trung · Kỹ sư AI – phần mềm cho gia đình và doanh nghiệp">
+<meta property="og:site_name" content="Trung · Kỹ sư AI">
+<meta property="og:title" content="Trung · Kỹ sư AI – phần mềm AI cho gia đình và doanh nghiệp">
 <meta property="og:description" content="Bé Học Vui · HomeGuard · Nhận làm phần mềm và giải pháp AI cho doanh nghiệp.">
 <meta property="og:image" content="https://pjnjohn.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://pjnjohn.github.io/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://pjnjohn.github.io/">
+<link rel="alternate" hreflang="vi" href="https://pjnjohn.github.io/">
+<link rel="alternate" hreflang="en" href="https://pjnjohn.github.io/?lang=en">
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<meta name="theme-color" content="#fff4ee">
+<meta name="theme-color" content="#fff8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16131f" media="(prefers-color-scheme: dark)">
+<!-- áp sáng/tối và ngôn ngữ trước khi trang hiện, tránh nháy màu -->
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;
+var q=new URLSearchParams(location.search).get('lang'),l=q||localStorage.getItem('lang')||'vi';document.documentElement.lang=(l==='en'?'en':'vi');}catch(e){}})();
+</script>
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Trung","jobTitle":"AI Engineer","url":"https://pjnjohn.github.io/",
+ "image":"https://pjnjohn.github.io/brand/avatar-C-800.png",
+ "sameAs":["https://www.youtube.com/@trung.ai.engineer","https://www.tiktok.com/@trung.ai.engineer"],
+ "makesOffer":[{"@type":"Offer","itemOffered":{"@type":"SoftwareApplication","name":"Bé Học Vui","url":"https://pjnjohn.github.io/LearnChildren/","applicationCategory":"EducationalApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"VND"}}},
+  {"@type":"Offer","itemOffered":{"@type":"SoftwareApplication","name":"HomeGuard","url":"https://pjnjohn.github.io/homeguard-site/","applicationCategory":"SecurityApplication","operatingSystem":"Windows"}}]}
+</script>
+<script src="site.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#main" data-i18n="skip">Bỏ qua menu</a>
 
 <header class="top">
-  <a class="logo" href="#"><img class="dot" src="img/logo.png" alt="">Trung<span class="muted">· Kỹ sư AI</span></a>
+  <a class="logo" href="#" aria-label="Trung · Kỹ sư AI"><img class="dot" src="img/logo.png" alt="">Trung<span class="muted" data-i18n="role">· Kỹ sư AI</span></a>
   <nav>
-    <a href="#san-pham">Sản phẩm</a>
-    <a href="#doanh-nghiep">Doanh nghiệp</a>
-    <a class="btn small" href="https://zalo.me/0344619933" target="_blank" rel="noopener">💬 Zalo</a>
+    <a href="#san-pham" data-i18n="navProducts">Sản phẩm</a>
+    <a href="#doanh-nghiep" data-i18n="navBiz">Doanh nghiệp</a>
+    <a href="#lien-he" data-i18n="navContact">Liên hệ</a>
+    <button class="tg" id="langBtn" type="button" aria-label="Đổi ngôn ngữ / Change language">EN</button>
+    <button class="tg" id="themeBtn" type="button" aria-label="Sáng / tối" data-i18n-attr="aria-label:themeLabel">🌙</button>
   </nav>
 </header>
 
-<main>
+<main id="main">
   <section class="hero wrap">
-    <p class="tag">👋 Xin chào, tôi là Trung</p>
-    <h1>Tôi làm <em>phần mềm AI</em><br>cho gia đình và doanh nghiệp</h1>
-    <p class="lead">Từ app học cho trẻ em đến camera thông minh tự báo động: tôi tự thiết kế, viết và vận hành từng sản phẩm. Doanh nghiệp cần một giải pháp riêng? Nhắn tôi.</p>
+    <p class="tag" data-i18n="hello">👋 Xin chào, tôi là Trung</p>
+    <h1 data-i18n="h1">Tôi làm <em>phần mềm AI</em><br>cho gia đình và doanh nghiệp</h1>
+    <p class="lead" data-i18n="lead">Từ app học cho trẻ em đến camera thông minh tự báo động: tôi tự thiết kế, viết và vận hành từng sản phẩm. Doanh nghiệp cần một giải pháp riêng? Nhắn tôi.</p>
     <div class="cta">
-      <a class="btn" href="#san-pham">Xem sản phẩm</a>
-      <a class="btn ghost" href="#doanh-nghiep">Giải pháp cho doanh nghiệp</a>
+      <a class="btn" href="#san-pham" data-i18n="ctaProducts">Xem sản phẩm</a>
+      <a class="btn ghost" href="#doanh-nghiep" data-i18n="ctaBiz">Giải pháp cho doanh nghiệp</a>
     </div>
     <ul class="quick">
-      <li><a href="https://pjnjohn.github.io/LearnChildren/" target="_blank" rel="noopener"><img src="img/bhv-icon.png" alt=""><span><b>Bé Học Vui</b>App học miễn phí cho bé</span><i>→</i></a></li>
-      <li><a href="https://pjnjohn.github.io/homeguard-site/" target="_blank" rel="noopener"><img src="img/hg-logo.png" alt=""><span><b>HomeGuard</b>Camera tự báo khi có người lạ</span><i>→</i></a></li>
-      <li><a href="https://zalo.me/0344619933" target="_blank" rel="noopener"><span class="ico">💼</span><span><b>Phần mềm theo yêu cầu</b>Tư vấn miễn phí qua Zalo</span><i>→</i></a></li>
+      <li><a href="https://pjnjohn.github.io/LearnChildren/" target="_blank" rel="noopener" data-track="bhv-quick"><img src="img/bhv-icon.png" alt=""><span><b>Bé Học Vui</b><span data-i18n="qBhv">App học miễn phí cho bé</span></span><i>→</i></a></li>
+      <li><a href="https://pjnjohn.github.io/homeguard-site/" target="_blank" rel="noopener" data-track="hg-quick"><img src="img/hg-logo.png" alt=""><span><b>HomeGuard</b><span data-i18n="qHg">Camera tự báo khi có người lạ</span></span><i>→</i></a></li>
+      <li><a href="#lien-he" data-track="biz-quick"><span class="ico">💼</span><span><b data-i18n="qBizT">Phần mềm theo yêu cầu</b><span data-i18n="qBiz">Tư vấn miễn phí</span></span><i>→</i></a></li>
     </ul>
+    <div class="stats">
+      <div><b>60+</b><span data-i18n="st1">trò chơi trong Bé Học Vui</span></div>
+      <div><b>150+</b><span data-i18n="st2">bản cập nhật đã phát hành</span></div>
+      <div><b>2</b><span data-i18n="st3">sản phẩm đang chạy thật</span></div>
+      <div><b>0đ</b><span data-i18n="st4">tư vấn ban đầu</span></div>
+    </div>
   </section>
 
   <section id="san-pham" class="wrap">
-    <h2>Sản phẩm</h2>
+    <h2 data-i18n="products">Sản phẩm</h2>
 
     <article class="product kid">
       <div class="info">
-        <div class="phead"><img src="img/bhv-icon.png" alt=""><div><h3>Bé Học Vui</h3><p class="sub">App học song ngữ Việt – Anh · <b>miễn phí</b></p></div></div>
+        <div class="phead"><img src="img/bhv-icon.png" alt=""><div><h3>Bé Học Vui</h3><p class="sub" data-i18n="bhvSub">App học song ngữ Việt – Anh · <b>miễn phí</b></p></div></div>
         <ul class="ticks">
-          <li>Hơn 60 trò chơi: Toán, Tiếng Việt, Tiếng Anh, Khoa học, tô màu, truyện cổ tích…</li>
-          <li>Từ mầm non đến lớp 9, có bạn gấu đồng hành, sai không bị phạt</li>
-          <li>Chơi ngay trên iPad, điện thoại, không cần cài, không quảng cáo</li>
-          <li>Chơi được cả khi mất mạng</li>
+          <li data-i18n="bhv1">Hơn 60 trò chơi: Toán, Tiếng Việt, Tiếng Anh, Khoa học, tô màu, truyện cổ tích…</li>
+          <li data-i18n="bhv2">Từ mầm non đến lớp 9, có bạn gấu đồng hành, sai không bị phạt</li>
+          <li data-i18n="bhv3">Chơi ngay trên iPad, điện thoại, không cần cài, không quảng cáo</li>
+          <li data-i18n="bhv4">Chơi được cả khi mất mạng</li>
         </ul>
-        <a class="btn" href="https://pjnjohn.github.io/LearnChildren/" target="_blank" rel="noopener">▶ Cho bé chơi thử ngay</a>
+        <a class="btn" href="https://pjnjohn.github.io/LearnChildren/" target="_blank" rel="noopener" data-track="bhv-play" data-i18n="bhvBtn">▶ Cho bé chơi thử ngay</a>
       </div>
       <div class="media">
-        <video class="phone" src="img/bhv-promo.mp4" poster="img/bhv-promo-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+        <video class="phone" src="img/bhv-promo.mp4" poster="img/bhv-promo-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Bé Học Vui video"></video>
         <div class="shots">
-          <img src="img/bhv-english.jpg" alt="Trò Tiếng Anh" loading="lazy">
-          <img src="img/bhv-paint.jpg" alt="Trò Tô theo số" loading="lazy">
-          <img src="img/bhv-princess.jpg" alt="Trò Trang điểm công chúa" loading="lazy">
+          <img src="img/bhv-english.jpg" alt="Tiếng Anh" loading="lazy">
+          <img src="img/bhv-paint.jpg" alt="Tô theo số" loading="lazy">
+          <img src="img/bhv-princess.jpg" alt="Công chúa" loading="lazy">
         </div>
       </div>
     </article>
 
     <article class="product cam">
       <div class="info">
-        <div class="phead"><img src="img/hg-logo.png" alt=""><div><h3>HomeGuard</h3><p class="sub">Biến camera sẵn có thành camera báo động thông minh</p></div></div>
+        <div class="phead"><img src="img/hg-logo.png" alt=""><div><h3>HomeGuard</h3><p class="sub" data-i18n="hgSub">Biến camera sẵn có thành camera báo động thông minh</p></div></div>
         <ul class="ticks">
-          <li>AI nhận ra người, gửi ảnh và clip về điện thoại qua Telegram hoặc Zalo</li>
-          <li>Ít báo nhầm: mèo, lá cây, đèn xe không báo</li>
-          <li>Báo người ngã, trẻ lại gần chỗ nguy hiểm, canh chỗ để xe</li>
-          <li>Cửa hàng: khu vực nhân viên, đếm lượt khách theo giờ</li>
-          <li>Hình ảnh xử lý ngay trong nhà, không gửi lên máy chủ lạ</li>
+          <li data-i18n="hg1">AI nhận ra người, gửi ảnh và clip về điện thoại qua Telegram hoặc Zalo</li>
+          <li data-i18n="hg2">Ít báo nhầm: mèo, lá cây, đèn xe không báo</li>
+          <li data-i18n="hg3">Báo người ngã, trẻ lại gần chỗ nguy hiểm, canh chỗ để xe</li>
+          <li data-i18n="hg4">Cửa hàng: khu vực nhân viên, đếm lượt khách theo giờ</li>
+          <li data-i18n="hg5">Hình ảnh xử lý ngay trong nhà, không gửi lên máy chủ lạ</li>
         </ul>
         <div class="cta">
-          <a class="btn" href="https://pjnjohn.github.io/homeguard-site/" target="_blank" rel="noopener">Xem HomeGuard</a>
-          <a class="btn ghost" href="https://pjnjohn.github.io/homeguard-site/bang-gia.html" target="_blank" rel="noopener">Bảng giá · dùng thử miễn phí</a>
+          <a class="btn" href="https://pjnjohn.github.io/homeguard-site/" target="_blank" rel="noopener" data-track="hg-site" data-i18n="hgBtn">Xem HomeGuard</a>
+          <a class="btn ghost" href="https://pjnjohn.github.io/homeguard-site/bang-gia.html" target="_blank" rel="noopener" data-track="hg-price" data-i18n="hgPrice">Bảng giá · dùng thử miễn phí</a>
         </div>
       </div>
       <div class="media">
-        <img class="wide" src="img/hg-hero.jpg" alt="HomeGuard: camera tự báo khi có trộm" loading="lazy">
-        <img class="wide" src="img/hg-zones.jpg" alt="Khoanh vùng cần canh trên camera" loading="lazy">
+        <img class="wide" src="img/hg-hero.jpg" alt="HomeGuard" loading="lazy">
+        <img class="wide" src="img/hg-zones.jpg" alt="HomeGuard zones" loading="lazy">
       </div>
     </article>
+
+    <div class="more"><span class="spark">✨</span><p data-i18n="more">Nhiều ứng dụng AI khác đang được làm. Theo dõi kênh để xem sớm nhất.</p>
+      <div class="social">
+        <a href="https://www.youtube.com/@trung.ai.engineer" target="_blank" rel="noopener" data-track="youtube" class="sbtn yt">▶ YouTube</a>
+        <a href="https://www.tiktok.com/@trung.ai.engineer" target="_blank" rel="noopener" data-track="tiktok" class="sbtn tt">♪ TikTok</a>
+      </div>
+    </div>
   </section>
 
   <section id="doanh-nghiep" class="biz">
     <div class="wrap">
-      <h2>Giải pháp cho doanh nghiệp</h2>
-      <p class="lead">Những gì tôi đã làm cho sản phẩm của mình, tôi làm được cho bài toán của bạn.</p>
-      <p class="swipe">Vuốt ngang để xem thêm →</p>
+      <h2 data-i18n="bizT">Giải pháp cho doanh nghiệp</h2>
+      <p class="lead" data-i18n="bizLead">Những gì tôi đã làm cho sản phẩm của mình, tôi làm được cho bài toán của bạn.</p>
+      <p class="swipe" data-i18n="swipe">Vuốt ngang để xem thêm →</p>
       <div class="grid">
-        <div class="card"><span class="ico">📷</span><h3>Camera AI theo yêu cầu</h3><p>Nhận diện người, đếm khách, cảnh báo khu vực, phát hiện ngã… chạy trên camera bạn đang có, xử lý tại chỗ.</p></div>
-        <div class="card"><span class="ico">📱</span><h3>Web app &amp; ứng dụng</h3><p>Ứng dụng web chạy trên điện thoại, máy tính bảng, không cần cài, dùng được khi mất mạng. Phần mềm Windows chạy nền.</p></div>
-        <div class="card"><span class="ico">🤖</span><h3>Bot Zalo, Telegram</h3><p>Gửi cảnh báo, báo cáo hằng ngày, nhận lệnh qua tin nhắn: nhân viên dùng ngay trên điện thoại.</p></div>
-        <div class="card"><span class="ico">⚙️</span><h3>Tự động hoá bằng AI</h3><p>Giảm việc tay chân lặp lại: đọc, phân loại, tóm tắt dữ liệu và tài liệu, nối với hệ thống sẵn có.</p></div>
+        <div class="card"><span class="ico">📷</span><h3 data-i18n="s1T">Camera AI theo yêu cầu</h3><p data-i18n="s1">Nhận diện người, đếm khách, cảnh báo khu vực, phát hiện ngã… chạy trên camera bạn đang có, xử lý tại chỗ.</p></div>
+        <div class="card"><span class="ico">📱</span><h3 data-i18n="s2T">Web app &amp; ứng dụng</h3><p data-i18n="s2">Ứng dụng web chạy trên điện thoại, máy tính bảng, không cần cài, dùng được khi mất mạng. Phần mềm Windows chạy nền.</p></div>
+        <div class="card"><span class="ico">🤖</span><h3 data-i18n="s3T">Bot Zalo, Telegram</h3><p data-i18n="s3">Gửi cảnh báo, báo cáo hằng ngày, nhận lệnh qua tin nhắn: nhân viên dùng ngay trên điện thoại.</p></div>
+        <div class="card"><span class="ico">⚙️</span><h3 data-i18n="s4T">Tự động hoá bằng AI</h3><p data-i18n="s4">Giảm việc tay chân lặp lại: đọc, phân loại, tóm tắt dữ liệu và tài liệu, nối với hệ thống sẵn có.</p></div>
       </div>
 
-      <h3 class="steps-title">Làm việc thế nào?</h3>
-      <p class="swipe">Vuốt ngang →</p>
+      <h3 class="sub-title" data-i18n="casesT">Ví dụ bài toán tôi giải được</h3>
+      <div class="cases">
+        <div class="case"><span class="tagc" data-i18n="c1Tag">🏪 Cửa hàng, quán</span><h4 data-i18n="c1T">Biết giờ nào đông khách, quầy có người lạ thì báo</h4><p data-i18n="c1">Camera sẵn có đếm lượt khách theo giờ. Ngoài giờ có người đứng ở quầy, chủ nhận ngay ảnh qua Zalo.</p></div>
+        <div class="case"><span class="tagc" data-i18n="c2Tag">🏭 Kho, xưởng</span><h4 data-i18n="c2T">Cảnh báo người vào khu vực cấm, phát hiện ngã</h4><p data-i18n="c2">Khoanh vùng trên camera, chọn giờ canh. Có người vào hoặc có người ngã, cả nhóm quản lý nhận tin báo kèm clip.</p></div>
+        <div class="case"><span class="tagc" data-i18n="c3Tag">🏫 Trường, trung tâm</span><h4 data-i18n="c3T">App ôn tập riêng theo giáo trình của bạn</h4><p data-i18n="c3">Như Bé Học Vui: chạy trên điện thoại, máy tính bảng, không cần cài, mang logo và nội dung của trung tâm.</p></div>
+        <div class="case"><span class="tagc" data-i18n="c4Tag">🏢 Văn phòng</span><h4 data-i18n="c4T">Bot tổng hợp báo cáo mỗi tối</h4><p data-i18n="c4">Đọc số liệu từ file, phần mềm đang dùng, tóm tắt bằng AI rồi gửi vào nhóm Zalo hoặc Telegram đúng giờ.</p></div>
+      </div>
+
+      <h3 class="sub-title" data-i18n="stepsT">Làm việc thế nào?</h3>
+      <p class="swipe" data-i18n="swipe2">Vuốt ngang →</p>
       <ol class="steps">
-        <li><b>Trao đổi</b><span>Bạn kể bài toán qua Zalo. Tư vấn miễn phí.</span></li>
-        <li><b>Bản chạy thử</b><span>Tôi làm bản demo nhỏ để bạn thấy tận mắt trước khi quyết định.</span></li>
-        <li><b>Làm &amp; bàn giao</b><span>Làm theo từng bước, bạn xem và góp ý từng bản.</span></li>
-        <li><b>Hỗ trợ</b><span>Hướng dẫn sử dụng, sửa lỗi và nâng cấp khi cần.</span></li>
+        <li><b data-i18n="p1T">Trao đổi</b><span data-i18n="p1">Bạn kể bài toán qua Zalo hoặc mẫu bên dưới. Tư vấn miễn phí.</span></li>
+        <li><b data-i18n="p2T">Bản chạy thử</b><span data-i18n="p2">Tôi làm bản demo nhỏ để bạn thấy tận mắt trước khi quyết định.</span></li>
+        <li><b data-i18n="p3T">Làm &amp; bàn giao</b><span data-i18n="p3">Làm theo từng bước, bạn xem và góp ý từng bản.</span></li>
+        <li><b data-i18n="p4T">Hỗ trợ</b><span data-i18n="p4">Hướng dẫn sử dụng, sửa lỗi và nâng cấp khi cần.</span></li>
       </ol>
 
-      <div class="contact">
-        <div>
-          <h3>Bạn có bài toán cần giải?</h3>
-          <p>Nhắn Zalo kèm vài dòng: bạn đang làm gì, đang vướng ở đâu, muốn phần mềm làm được gì.</p>
+      <div id="lien-he" class="contact">
+        <div class="ctext">
+          <h3 data-i18n="formT">Gửi yêu cầu</h3>
+          <p data-i18n="formLead">Điền vài dòng, bấm gửi: nội dung được chép sẵn và Zalo mở ra, bạn chỉ cần dán vào khung chat. Trang không lưu thông tin của bạn.</p>
+          <div class="cbtns">
+            <a class="btn ghost" href="https://zalo.me/0344619933" target="_blank" rel="noopener" data-track="zalo-direct" data-i18n="zaloDirect">💬 Nhắn Zalo trực tiếp</a>
+          </div>
         </div>
-        <div class="cbtns"><a class="btn big" href="https://zalo.me/0344619933" target="_blank" rel="noopener">💬 Nhắn Zalo 0344 619 933</a>
-        <a class="btn ghost big" href="https://www.youtube.com/@trung.ai.engineer" target="_blank" rel="noopener">▶ Kênh YouTube</a></div>
+        <form id="reqForm" class="form" novalidate>
+          <label><span data-i18n="fName">Tên của bạn</span><input name="name" autocomplete="name" required></label>
+          <label><span data-i18n="fOrg">Công ty / cửa hàng</span><input name="org" autocomplete="organization"></label>
+          <label class="full"><span data-i18n="fNeed">Bạn cần</span>
+            <select name="need">
+              <option data-i18n="o1">Camera AI</option><option data-i18n="o2">Web app / ứng dụng</option>
+              <option data-i18n="o3">Bot Zalo / Telegram</option><option data-i18n="o4">Tự động hoá bằng AI</option><option data-i18n="o5">Khác</option>
+            </select></label>
+          <label class="full"><span data-i18n="fDesc">Mô tả ngắn bài toán</span><textarea name="desc" rows="4" required data-i18n-attr="placeholder:fDescPh" placeholder="Ví dụ: cửa hàng 4 camera, muốn biết giờ nào đông khách và báo khi có người lạ ngoài giờ"></textarea></label>
+          <label class="full"><span data-i18n="fPhone">Số điện thoại / Zalo (không bắt buộc)</span><input name="phone" type="tel" autocomplete="tel"></label>
+          <button class="btn big full" type="submit" data-i18n="fSend">📨 Gửi qua Zalo</button>
+          <p class="note full" id="formNote" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </div>
   </section>
 </main>
 
 <footer class="wrap">
-  <p>© 2026 Trung · Kỹ sư AI</p>
-  <p><a href="https://pjnjohn.github.io/LearnChildren/">Bé Học Vui</a> · <a href="https://pjnjohn.github.io/homeguard-site/">HomeGuard</a> · <a href="https://www.youtube.com/@trung.ai.engineer">YouTube</a> · <a href="https://zalo.me/0344619933">Zalo</a></p>
+  <p>© <span id="yr">2026</span> Trung · <span data-i18n="roleShort">Kỹ sư AI</span></p>
+  <p><a href="https://pjnjohn.github.io/LearnChildren/">Bé Học Vui</a> · <a href="https://pjnjohn.github.io/homeguard-site/">HomeGuard</a> · <a href="https://www.youtube.com/@trung.ai.engineer">YouTube</a> · <a href="https://www.tiktok.com/@trung.ai.engineer">TikTok</a> · <a href="https://zalo.me/0344619933">Zalo</a></p>
 </footer>
 
-<a class="float" href="https://zalo.me/0344619933" target="_blank" rel="noopener" aria-label="Nhắn Zalo">💬</a>
+<a class="float" href="https://zalo.me/0344619933" target="_blank" rel="noopener" aria-label="Zalo" data-track="zalo-float">💬</a>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

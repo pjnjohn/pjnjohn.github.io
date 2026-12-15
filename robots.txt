@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pjnjohn.github.io/sitemap.xml
