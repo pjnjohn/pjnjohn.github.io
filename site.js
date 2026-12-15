@@ -11,7 +11,8 @@ const GOAT = 'trungnguyen';
 
 const EN = {
   skip: 'Skip to content', role: '· AI Engineer', roleShort: 'AI Engineer',
-  navProducts: 'Products', navBiz: 'For business', navContact: 'Contact', themeLabel: 'Light / dark',
+  navProducts: 'Products', navVideo: 'Videos', ytWatch: '🎬 Watch the intro video', hgVideoLabel: 'Watch the HomeGuard guide video',
+  videosT: 'Short videos', videosLead: 'See the products working for real in under a minute.', swipe3: 'Swipe →', videosAll: '▶ See all on YouTube', navBiz: 'For business', navContact: 'Contact', themeLabel: 'Light / dark',
   hello: "👋 Hi, I'm Trung",
   h1: 'I build <em>AI software</em><br>for families and businesses',
   lead: 'From a learning app for kids to a smart camera that raises the alarm: I design, build and run every product myself. Need a custom solution for your business? Message me.',
@@ -142,5 +143,13 @@ $('#reqForm').addEventListener('submit', async e => {
   hit('site/click/form-send', true);
   try { window.open(ZALO, '_blank', 'noopener'); } catch (e2) {}
 });
+
+/* ---------- video YouTube: chỉ tải khung phát khi bấm (trang nhẹ, không cookie trước khi xem) ---------- */
+$$('.yt-lite').forEach(b => b.addEventListener('click', () => {
+  const f = document.createElement('iframe');
+  f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+  f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+  f.title = b.getAttribute('aria-label') || 'YouTube'; f.className = 'wide yt-frame'; b.replaceWith(f);
+}, { once: true }));
 
 $('#yr').textContent = new Date().getFullYear();
