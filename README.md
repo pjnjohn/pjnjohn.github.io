@@ -1,6 +1,6 @@
 # pjnjohn.github.io
 
-Trang giới thiệu cá nhân: sản phẩm (Bé Học Vui, HomeGuard), giải pháp cho doanh nghiệp, mẫu gửi yêu cầu.
+Trang giới thiệu cá nhân: sản phẩm (Bé Học Vui, HomeGuard, Local Privacy Redactor), giải pháp cho doanh nghiệp, mẫu gửi yêu cầu.
 HTML/CSS/JS tĩnh, không cần build. Địa chỉ: https://pjnjohn.github.io/
 
 | File | Nội dung |
