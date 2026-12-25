@@ -40,7 +40,7 @@ const EN = {
   lpr2: 'Blackout or blur, plus a “for verification only” watermark so the copy cannot be reused',
   lpr3: 'Runs in your browser, the image never leaves your device',
   lpr4: 'Works without a connection, nothing to install, no sign-up',
-  lprBtn: 'Open the redaction tool', lprSrc: 'View source code',
+  lprBtn: 'Open the redaction tool',
   more: 'More AI apps are on the way. Follow the channel to see them first.',
   bizT: 'Solutions for business',
   bizLead: 'What I built for my own products, I can build for your problem.',
