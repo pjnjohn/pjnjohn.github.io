@@ -50,6 +50,7 @@ const EN = {
   his2: 'Lab orders go straight from the clinic to the laboratory, and results come back to the doctor',
   his3: 'Type directly in tables, arrange the screen your way, light and dark themes',
   his4: 'Installed on the hospital’s own server',
+  hisDemo: 'Open the demo',
   hisBtn: 'Tell me when it launches',
   hisExamAlt: 'Consultation screen',
   hisCashierAlt: 'Cashier screen, dark theme',
