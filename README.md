@@ -9,7 +9,7 @@ HTML/CSS/JS tĩnh, không cần build. Địa chỉ: https://pjnjohn.github.io/
 | `site.js` | Bản tiếng Anh (`EN`, cùng khoá), nút VI/EN, sáng/tối, thống kê, mẫu gửi yêu cầu |
 | `style.css` | Giao diện. Màu sáng ở `:root`, màu tối ở `:root[data-theme="dark"]` |
 | `img/og.jpg` | Ảnh hiện khi dán link vào Zalo/Facebook |
-| `phan-mem-benh-vien/` | Bản demo giao diện phần mềm bệnh viện, dữ liệu bịa. Không sửa tay: chạy `npm run demo:public` ở kho Hospital_UI rồi chép `artifacts/demo-public` sang |
+| `phan-mem-benh-vien/` | Chuyển sang bản demo https://pjnjohn.github.io/hospital-demo/ (kho `hospital-demo`, mã nguồn ở RIS_PACS/demo) |
 | `brand/` | Ảnh đại diện (mẫu C dùng chính), ảnh bìa YouTube |
 | `sitemap.xml`, `robots.txt` | Cho Google |
 
