@@ -41,6 +41,8 @@ const EN = {
   lpr3: 'Runs in your browser, the image never leaves your device',
   lpr4: 'Works without a connection, nothing to install, no sign-up',
   lprBtn: 'Open the redaction tool',
+  qHisT: 'Hospital software',
+  qHis: 'In development',
   hisName: 'Hospital software suite',
   hisWip: 'In development',
   hisSub: 'Clinic, laboratory and imaging in one connected suite',
